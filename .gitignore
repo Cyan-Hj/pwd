@@ -1,0 +1,35 @@
+# Root ignores
+node_modules/
+dist/
+coverage/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Backend
+backend/**/target/
+backend/.mvn/
+
+# Uploads (user-generated content)
+uploads/
+
+# Claude worktrees
+.claude/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Env
+.env
+.env.*

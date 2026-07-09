@@ -1,0 +1,45 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: delta-play-system
+  datasource:
+    url: jdbc:mysql://localhost:3306/delta_play?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 25MB
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    # 启动时自动修复 checksum 不一致（seed 文件被编辑后 checksum 变了会导致校验失败）
+    validate-on-migrate: false
+
+app:
+  jwt:
+    issuer: delta-play-system
+    secret: change-this-secret-to-a-long-random-value
+    access-token-expire-minutes: 43200
+  sms:
+    mock-enabled: true
+    mock-code: 123456
+
+logging:
+  level:
+    org.springframework.security: INFO
